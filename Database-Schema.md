@@ -43,6 +43,7 @@
 |-----------------|---------------|--------------------------------|
 | `id`            | integer       | not null, primary key          |
 | `title`         | string        | not null, indexed              |
+| `description`   | string        |                                |
 | `user_id`       | integer       | not null, indexed, foreign key |
 * `user_id` references `users`
 * index on `user_id`
@@ -55,6 +56,7 @@
 | `artist_id`     | integer       | foreign key                    |
 | `album_id`      | integer       | foreign key                    |
 | `genre_id`      | integer       | foreign key                    |
+| `description`   | string        |                                |
 
 ## `genres`
 | **column name** | **data type** | **details**           |
