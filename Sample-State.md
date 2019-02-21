@@ -5,7 +5,7 @@
       1: {
         id: 1,
         username: "Odin",
-        email: odin@valhalla.io,
+        email: odin@valhalla.io
       },
       12: {
         id: 12,
@@ -20,69 +20,67 @@
     tracks: {
       11: {
         id: 11,
-        title: 'Us'
+        title: 'Us',
         artist_id: 27,
         album_id: 91,
         ranking: 21,
-        genre_id: 5,
+        genre_id: 5
 
       },
       25: {
         id: 25,
-        title: 'You Make My Dreams'
+        title: 'You Make My Dreams',
         artist_id: 87,
         album_id: 123,
         ranking: 2,
-        genre_id: 7,
+        genre_id: 7
       }
     },
     artists: {
       27: {
-        id: 27
+        id: 27,
         name: 'Regina Spektor'
       },
       61: {
-        id: 61
+        id: 61,
         name: 'The Smiths'
       },
     },
     albums: {
       88: {
-        id: 88
-        title: 'Good News For People Who Love Bad News'
+        id: 88,
+        title: 'Good News For People Who Love Bad News',
         popularity: 13,
         year: 2004
       },
       264: {
-        id: 264
-        title: 'My Favourite Faded Fantasy'
+        id: 264,
+        title: 'My Favourite Faded Fantasy',
         popularity: 1,
         year: 2014
       },
     },
     playlists: {
       543: {
-        id: 543
+        id: 543,
         name: 'Best Playlist Ever', 
         user_id: 9
       },
       455: {
-        id: 455
+        id: 455,
         name: 'Chicago Marathon Playlist', 
         user_id: 126
       },
     },
     stations: {
-        242: {
-        id: 242
-        name: 'Taylor Swift Radio',
-        description: 'A happy station' 
-        track_id: 89,
-      },
+       242: {
+         id: 242,
+         name: 'Taylor Swift Radio',
+         track_id: 89
+        },
       328: {
-        id: 328
+        id: 328,
         name: 'Coffee Shop Radio',
-        description: 'Relaxing music to work to',
         genre_id: 12
       },
     },
