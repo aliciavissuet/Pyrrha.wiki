@@ -47,6 +47,15 @@
 * `user_id` references `users`
 * index on `user_id`
 
+## `stations`
+| **column name** | **data type** | **details**                    |
+|-----------------|---------------|--------------------------------|
+| `id`            | integer       | not null, primary key          |
+| `track_id`      | integer       | foreign key                    |
+| `artist_id`     | integer       | foreign key                    |
+| `album_id`      | integer       | foreign key                    |
+| `genre_id`      | integer       | foreign key                    |
+
 ## `genres`
 | **column name** | **data type** | **details**           |
 |-----------------|---------------|-----------------------|
@@ -54,7 +63,7 @@
 | `name`          | string        | not null, indexed     |
 * index on `name`
 
-## `user-follows`
+## `user_follows`
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | integer       | not null, primary key          |
@@ -64,7 +73,7 @@
 * `follower_id` references `users`
 * index on `[:user_id, :follower_id], unique: true`
 
-## `playlist-tracks`
+## `playlist_tracks`
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | integer       | not null, primary key          |
@@ -75,8 +84,7 @@
 * index on `playlist_id`
 * index on `track_id`
 
-
-## `playlist-follows`
+## `playlist_follows`
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | integer       | not null, primary key          |
@@ -85,6 +93,16 @@
 * `playlist_id` references `playlists`
 * `follower_id` references `users`
 * index on `[:playlist_id, :follower_id], unique: true`
+
+## `station_follows`
+| **column name** | **data type** | **details**                    |
+|-----------------|---------------|--------------------------------|
+| `id`            | integer       | not null, primary key          |
+| `station_id`    | integer       | not null, indexed, foreign key |
+| `follower_id`   | integer       | not null, indexed, foreign key |
+* `station_id` references `stations`
+* `follower_id` references `users`
+* index on `[:station_id, :follower_id], unique: true`
 
 ## `user_track_history`
 | **column name** | **data type** | **details**                    |
