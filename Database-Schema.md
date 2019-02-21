@@ -46,13 +46,17 @@
 | `user_id`       | integer       | not null, indexed, foreign key |
 * `user_id` references `users`
 * index on `user_id`
+* index on `title`
 
 ## `stations`
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | integer       | not null, primary key          |
-| `name`          | string        | not null, index                |
-* index on `name`
+| `title`         | string        | not null, indexed              |
+| `user_id`       | integer       | not null, foreign_key, indexed |
+* index on `title`
+* `user_id` references `users`
+* index on `user_id`
 
 ## `genres`
 | **column name** | **data type** | **details**           |
@@ -132,7 +136,7 @@
 * `track_id` references `tracks`
 * index on `[:user_id, :track_id], unique: true`
 
-## `create_station_from`
+## `station_created_from`
 | **column name** | **data type** | **details**           |
 |-----------------|---------------|-----------------------|
 | `station_id`    | integer       | not null, foreign key |
