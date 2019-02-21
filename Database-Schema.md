@@ -51,11 +51,8 @@
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | integer       | not null, primary key          |
-| `name`          | string        | not null .                     |
-| `track_id`      | integer       | foreign key                    |
-| `artist_id`     | integer       | foreign key                    |
-| `album_id`      | integer       | foreign key                    |
-| `genre_id`      | integer       | foreign key                    |
+| `name`          | string        | not null, index                |
+* index on `name`
 
 ## `genres`
 | **column name** | **data type** | **details**           |
@@ -63,6 +60,13 @@
 | `id`            | integer       | not null, primary key |
 | `name`          | string        | not null, indexed     |
 * index on `name`
+
+## `media_types`
+| **column name** | **data type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `id`            | integer       | not null, primary key |
+| `type`          | string        | not null              |
+* `id_type` model should validate `type` column for `inclusion in: ['artist', 'album', 'track', 'genre']`
 
 ## `user_follows`
 | **column name** | **data type** | **details**                    |
@@ -83,6 +87,17 @@
 * `playlist_id` references `playlists`
 * `track_id` references `tracks`
 * index on `playlist_id`
+* index on `track_id`
+
+## `station_tracks`
+| **column name** | **data type** | **details**                    |
+|-----------------|---------------|--------------------------------|
+| `id`            | integer       | not null, primary key          |
+| `station_id`    | integer       | not null, indexed, foreign key |
+| `track_id`      | integer       | not null, indexed, foreign key |
+* `station_id` references `stations`
+* `track_id` references `tracks`
+* index on `station_id`
 * index on `track_id`
 
 ## `playlist_follows`
@@ -116,3 +131,14 @@
 * `user_id` references `users`
 * `track_id` references `tracks`
 * index on `[:user_id, :track_id], unique: true`
+
+## `create_station_from`
+| **column name** | **data type** | **details**           |
+|-----------------|---------------|-----------------------|
+| `station_id`    | integer       | not null, foreign key |
+| `media_id`      | integer       | not null, foreign key |
+| `type_id`       | integer       | not null, foreign key |
+* `station_id` references `stations`
+* `media_id` references `artists` or `albums` or `tracks` or `genres`
+* `type_id` references `media_types`
+* index on `[:station_id, :media_id, type_id], unique: true`
