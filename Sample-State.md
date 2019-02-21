@@ -61,17 +61,21 @@
       },
     },
     playlists: {
-      543: {
-        id: 543,
-        name: 'Best Playlist Ever', 
-        user_id: 9
-      },
-      455: {
-        id: 455,
-        name: 'Chicago Marathon Playlist', 
-        user_id: 126
-      },
-    },
+        byId: {
+            543: {
+                id: 543,
+                name: 'Best Playlist Ever', 
+                user_id: 9
+            },
+            455: {
+                id: 455,
+                name: 'Chicago Marathon Playlist', 
+                user_id: 126
+            },
+        },
+        allIds: [455, 543]
+    }
+      
     stations: {
        242: {
          id: 242,
