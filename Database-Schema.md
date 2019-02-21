@@ -51,6 +51,7 @@
 | **column name** | **data type** | **details**                    |
 |-----------------|---------------|--------------------------------|
 | `id`            | integer       | not null, primary key          |
+| `name`          | string        | not null .                     |
 | `track_id`      | integer       | foreign key                    |
 | `artist_id`     | integer       | foreign key                    |
 | `album_id`      | integer       | foreign key                    |
