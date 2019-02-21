@@ -72,6 +72,20 @@
         user_id: 126
       },
     },
+    stations: {
+        242: {
+        id: 242
+        name: 'Taylor Swift Radio',
+        description: 'A happy station' 
+        track_id: 89,
+      },
+      328: {
+        id: 328
+        name: 'Coffee Shop Radio',
+        description: 'Relaxing music to work to',
+        genre_id: 12
+      },
+    },
     genres: {
       1: {
         id: 1
@@ -117,6 +131,18 @@
         playlist_id: 455,
         follower_id: 78
       },
+    },
+    station_follows: {
+        1: {
+        id: 1
+        station_id: 18,
+        follower_id: 36
+      },
+      2: {
+        id: 2
+        station_id: 45,
+        follower_id: 75
+      }, 
     },
     user_track_history: {
       1: {
