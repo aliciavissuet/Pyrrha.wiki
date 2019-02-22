@@ -9,6 +9,13 @@
 * index on `email, unique: true`
 * index on `username`
 * index on `session_token`
+* `has_many` `tracks`
+* `has_many` `created_stations`
+* `has_many` `followers` through `user_follows`
+* `has_many` `users_following` through `user_follows`
+* `has_many` `followed_stations` through `station_follows`
+* `has_many` `followed_playlists` through `playlist_follows`
+* `has_many` `track_histories` through `user_track_history`
 
 ## `tracks`
 | **column name** | **data type** | **details**                    |
@@ -21,6 +28,8 @@
 * `album_id` references `albums`
 * index on `album_id`
 * index on `genre_id`
+* `belongs_to` `album`
+* `belongs_to` `genre`
 
 ## `artists`
 | **column name** | **data type** | **details**           |
@@ -47,6 +56,9 @@
 * `user_id` references `users`
 * index on `user_id`
 * index on `title`
+* `belongs_to` `user`
+* `has_many` `tracks` through `playlist_tracks`
+* `has_many` `followers` through `playlist_follows`
 
 ## `stations`
 | **column name** | **data type** | **details**                    |
@@ -57,6 +69,9 @@
 * index on `title`
 * `user_id` references `users`
 * index on `user_id`
+* `belongs_to` `user`
+* `has_many` `tracks` through `station_tracks`
+* `has_many` followers through `station_follows`
 
 ## `genres`
 | **column name** | **data type** | **details**           |
@@ -81,6 +96,7 @@
 * `user_id` references users
 * `follower_id` references `users`
 * index on `[:user_id, :follower_id], unique: true`
+* `belongs_to` `user`
 
 ## `playlist_tracks`
 | **column name** | **data type** | **details**                    |
@@ -92,6 +108,8 @@
 * `track_id` references `tracks`
 * index on `playlist_id`
 * index on `track_id`
+* `belongs_to` `playlist`
+* `belongs_to` `track`
 
 ## `station_tracks`
 | **column name** | **data type** | **details**                    |
@@ -103,6 +121,8 @@
 * `track_id` references `tracks`
 * index on `station_id`
 * index on `track_id`
+* `belongs_to` `station`
+* `belongs_to` `track`
 
 ## `playlist_follows`
 | **column name** | **data type** | **details**                    |
@@ -113,6 +133,8 @@
 * `playlist_id` references `playlists`
 * `follower_id` references `users`
 * index on `[:playlist_id, :follower_id], unique: true`
+* `belongs_to` `follower` (user)
+* `belongs_to` `playlist`
 
 ## `station_follows`
 | **column name** | **data type** | **details**                    |
@@ -123,6 +145,8 @@
 * `station_id` references `stations`
 * `follower_id` references `users`
 * index on `[:station_id, :follower_id], unique: true`
+* `belongs_to` `follower` (user)
+* `belongs_to` `station`
 
 ## `user_track_history`
 | **column name** | **data type** | **details**                    |
@@ -135,6 +159,8 @@
 * `user_id` references `users`
 * `track_id` references `tracks`
 * index on `[:user_id, :track_id], unique: true`
+* `belongs_to` `user`
+* `belongs_to` `track`
 
 ## `station_created_from`
 | **column name** | **data type** | **details**           |
@@ -146,3 +172,6 @@
 * `media_id` references `artists` or `albums` or `tracks` or `genres`
 * `type_id` references `media_types`
 * index on `[:station_id, :media_id, type_id], unique: true`
+* `belongs_to` `station`
+* `belongs_to` `media_type`
+* `belongs_to` `media_instance`
