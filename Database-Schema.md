@@ -9,7 +9,6 @@
 * index on `email, unique: true`
 * index on `username`
 * index on `session_token`
-* `has_many` `tracks`
 * `has_many` `created_stations`
 * `has_many` `followers` through `user_follows`
 * `has_many` `users_following` through `user_follows`
