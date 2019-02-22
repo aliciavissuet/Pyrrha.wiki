@@ -15,6 +15,8 @@
 * `has_many` `followed_stations` through `station_follows`
 * `has_many` `followed_playlists` through `playlist_follows`
 * `has_one` `track_history` (for each track played) through `user_track_history`
+* `has_many` `followed_artists` through `artist_follows`
+* `has_many` `followed_albums` through `album_follows`
 
 ## `tracks`
 | **column name** | **data type** | **details**                    |
@@ -147,6 +149,30 @@
 * index on `[:station_id, :follower_id], unique: true`
 * `belongs_to` `follower` (user)
 * `belongs_to` `station`
+
+## `album_follows`
+| **column name** | **data type** | **details**                    |
+|-----------------|---------------|--------------------------------|
+| `id`            | integer       | not null, primary key          |
+| `album_id`      | integer       | not null, indexed, foreign key |
+| `follower_id`   | integer       | not null, indexed, foreign key |
+* `album_id` references `albums`
+* `follower_id` references `users`
+* index on `[:album_id, :follower_id], unique: true`
+* `belongs_to` `follower` (user)
+* `belongs_to` `album`
+
+## `artist_follows`
+| **column name** | **data type** | **details**                    |
+|-----------------|---------------|--------------------------------|
+| `id`            | integer       | not null, primary key          |
+| `artist_id`      | integer       | not null, indexed, foreign key |
+| `follower_id`   | integer       | not null, indexed, foreign key |
+* `artist_id` references `artists`
+* `follower_id` references `users`
+* index on `[:artist_id, :follower_id], unique: true`
+* `belongs_to` `follower` (user)
+* `belongs_to` `artist`
 
 ## `user_track_history`
 | **column name** | **data type** | **details**                    |
