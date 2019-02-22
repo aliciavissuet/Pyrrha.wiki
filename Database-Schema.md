@@ -154,8 +154,8 @@
 | `id`            | integer       | not null, primary key          |
 | `user_id`       | integer       | not null, indexed, foreign key |
 | `track_id`      | integer       | not null, indexed, foreign key |
-| play_count      | integer       | not null, default: 0           |
-| rating          | integer       | not null, default: 0           |
+| `play_count`    | integer       | not null, default: 0           |
+| `rating`        | integer       | not null, default: 0           |
 * `user_id` references `users`
 * `track_id` references `tracks`
 * index on `[:user_id, :track_id], unique: true`
