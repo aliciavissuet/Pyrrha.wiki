@@ -203,6 +203,30 @@
                 followerId: 75
             }
         },
+        albumFollows: {
+            1: {
+                id: 1
+                albumId: 18,
+                followerId: 36
+            },
+            2: {
+                id: 2
+                albumId: 45,
+                followerId: 75
+            }
+        },
+        artistFollows: {
+            1: {
+                id: 1
+                artistId: 18,
+                followerId: 36
+            },
+            2: {
+                id: 2
+                artistId: 45,
+                followerId: 75
+            }
+        },
         userTrackHistory: {
             1: {
                 id: 1
