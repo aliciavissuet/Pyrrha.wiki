@@ -156,6 +156,7 @@
 | `track_id`      | integer       | not null, indexed, foreign key |
 | `play_count`    | integer       | not null, default: 0           |
 | `rating`        | integer       | not null, default: 0           |
+* `user_track_history` model should validate `rating` column for `inclusion in: [-1 (thumbs down), 0, -1 (thumbs up)]`
 * `user_id` references `users`
 * `track_id` references `tracks`
 * index on `[:user_id, :track_id], unique: true`
