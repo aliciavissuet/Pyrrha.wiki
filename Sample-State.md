@@ -8,35 +8,35 @@
                 email: odin@valhalla.io
                 follower_ids: [],
                 createdStationIds: [],
-                followed_station_ids: [],
-                played_track_ids: []
+                followedStation_ids: [],
+                playedTrackIds: []
             },
             12: {
                 id: 12,
                 username: "Freya",
                 email: freya@ragnar.com,
-                follower_ids: [],
+                followerIds: [],
                 createdStationIds: [],
-                followed_station_ids: [],
-                played_track_ids: []
+                followedStationIds: [],
+                playedTrackIds: []
             },
         },
         tracks: {
             11: {
                 id: 11,
                 title: 'Us',
-                artist_id: 27,
-                album_id: 91,
+                artistId: 27,
+                albumId: 91,
                 popularity: 21,
-                genre_id: 5
+                genreId: 5
             },
             25: {
                 id: 25,
                 title: 'You Make My Dreams',
-                artist_id: 87,
-                album_id: 123,
+                artistId: 87,
+                albumId: 123,
                 ranking: 2,
-                genre_id: 7
+                genreId: 7
             }
         },
         artists: {
@@ -67,51 +67,51 @@
             543: {
                 id: 543,
                 title: 'Best Playlist Ever', 
-                user_id: 9,
-                track_ids: [],
-                follower_ids: []
-                },
+                userId: 9,
+                trackIds: [],
+                followerIds: []
+            },
             455: {
                 id: 455,
                 title: 'Chicago Marathon Playlist', 
-                user_id: 126,
-                track_ids: [],
-                follower_ids: []
+                userId: 126,
+                trackIds: [],
+                followerIds: []
             }
         },
         stations: {
             242: {
                 id: 242,
                 title: 'Taylor Swift Radio',
-                track_id: 89,
-                user_id: 8,
-                track_ids: [],
-                follower_ids: [],
+                trackId: 89,
+                userId: 8,
+                trackIds: [],
+                followerIds: [],
                 inputs: [
                     {
-                        type_id: 9,
-                        media_id: 67
+                        typeId: 9,
+                        mediaId: 67
                     },
                     {
-                        type_id: 23,
-                        media_id: 90
+                        typeId: 23,
+                        mediaId: 90
                     },
                 ]
             },
             328: {
                 id: 328,
                 title: 'Coffee Shop Radio',
-                genre_id: 12,
-                track_ids: [],
-                follower_ids: [],
+                genreId: 12,
+                trackIds: [],
+                followerIds: [],
                 inputs: [
                     {
-                        type_id: 9,
-                        media_id: 67
+                        typeId: 9,
+                        mediaId: 67
                     },
                     {
-                        type_id: 23,
-                        media_id: 90
+                        typeId: 23,
+                        mediaId: 90
                     },
                 ]
             }
@@ -120,107 +120,117 @@
             1: {
                 id: 1
                 name: 'Alternative Rock'
-                },
+            },
             2: {
                 id: 8
                 name: 'Folk Music'
-                }
-            },
-        user_follows: {
+            }
+        },
+        mediaTypes: {
             1: {
                 id: 1
-                user_id: 3,
-                follower_id: 98
-                },
+                type: 'artist'
+            },
             2: {
                 id: 2
-                user_id: 3,
-                follower_id: 52
-                }
+                name: 'album'
+            }
+        },
+        userFollows: {
+            1: {
+                id: 1
+                userId: 3,
+                followerId: 98
             },
-        playlist_tracks: {
+            2: {
+                id: 2
+                userId: 3,
+                followerId: 52
+            }
+        },
+        playlistTracks: {
             byId: {
                     1: {
                         id: 1
-                        playlist_id: 543,
-                        track_id: 11
+                        playlistId: 543,
+                        trackId: 11
                     },
                     2: {
                         id: 2
-                        playlist_id: 455,
-                        track_id: 25
+                        playlistId: 455,
+                        trackId: 25
                     }
             },
             allIds: [1, 2]      
             
         },
-        station_tracks: {
+        stationTracks: {
             byId: {
                     1: {
                         id: 1
-                        playlist_id: 543,
-                        track_id: 11
+                        playlistId: 543,
+                        trackId: 11
                     },
                     2: {
                         id: 2
-                        playlist_id: 455,
-                        track_id: 25
+                        playlistId: 455,
+                        trackId: 25
                     }
             },
             allIds: [1, 2]      
         },
-        playlist_follows: {
+        playlistFollows: {
             1: {
                 id: 1
-                playlist_id: 543,
-                follower_id: 31
+                playlistId: 543,
+                followerId: 31
             },
             2: {
                 id: 2
-                playlist_id: 455,
-                follower_id: 78
+                playlistId: 455,
+                followerId: 78
             }
         },
-        station_follows: {
-                1: {
+        stationFollows: {
+            1: {
                 id: 1
-                station_id: 18,
-                follower_id: 36
+                stationId: 18,
+                followerId: 36
             },
             2: {
                 id: 2
-                station_id: 45,
-                follower_id: 75
+                stationId: 45,
+                followerId: 75
             }
         },
-        user_track_history: {
+        userTrackHistory: {
             1: {
                 id: 1
-                user_id: 3,
-                track_id: 78,
-                play_count: 7,
+                userId: 3,
+                trackId: 78,
+                playCount: 7,
                 rating: 0
             },
             2: {
                 id: 2
-                user_id: 8,
-                track_id: 26,
-                play_count: 2,
+                userId: 8,
+                trackId: 26,
+                playCount: 2,
                 rating: -1
             }
         },
-        station_created_from: {
+        stationCreatedFrom: {
             {
                 id: 1
-                station_id: 2, 
-                media_id: 59, 
-                type_id: 2
+                stationId: 2, 
+                mediaId: 59, 
+                typeId: 2
             },
             {
                 id: 2
-                station_id: 6, 
-                media_id: 88, 
-                type_id: 9
+                stationId: 6, 
+                mediaId: 88, 
+                typeId: 9
             }
         }
         ui: {
@@ -238,10 +248,10 @@
             albums: [],
             playlists: [],
             genres: [],
-            user_follows: [],
-            playlist_tracks: [],
-            playlist: follows: [],
-            user_track_history: []
+            userFollows: [],
+            playlistTracks: [],
+            playlistFollows: [],
+            userTrackHistory: []
         }
     }
 }
