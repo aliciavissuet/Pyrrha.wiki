@@ -14,7 +14,7 @@
 * `has_many` `users_following` through `user_follows`
 * `has_many` `followed_stations` through `station_follows`
 * `has_many` `followed_playlists` through `playlist_follows`
-* `has_many` `track_histories` through `user_track_history`
+* `has_one `track_history` (for each track played) through `user_track_history`
 
 ## `tracks`
 | **column name** | **data type** | **details**                    |
