@@ -6,8 +6,12 @@
 * **DELETE** `/api/session` - logs out a user
 
 ### User 
-* **GET** `/api/user/:id` - return all info related to user including playlist, artist, and station follows
+* **GET** `/api/users/:id` - return all info related to user including playlist, artist, and station follows
 * **POST** `/api/users` - sign up and login new user
+* **GET** `/api/users/:id/playlists` - returns index of all playlists for a user
+* **GET** `/api/users/:id/albums` - returns index of all albums for a user
+* **GET** `/api/users/:id/artists` - returns index of all artists for a user
+* **GET** `/api/users/:id/stations` - returns index of all playlists for a user
 
 ### Tracks
 * **GET** `/api/tracks` - return all relevant tracks (filtered by params)
