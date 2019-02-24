@@ -17,6 +17,10 @@
 * **GET** `/api/albums` - return all relevant albums (filtered by params)
 * **GET** `/api/albums/:id` - return info related to a single album
 
+### Album Follows
+* **POST** `/api/album-follows/:album_id` - follow album
+* **DELETE** `/api/artist-follows/:album_id` -  unfollow album
+
 ### Playlists
 * **GET** `/api/playlists` - return all playlists
 * **GET** `/api/playlists/:id` - return info related to a single playlist
@@ -26,6 +30,10 @@
 ### Playlist Tracks
 * **POST** `/api/playlist-tracks/:track_id` - Add track to playlist
 * **DELETE** `/api/playlist-tracks/:track_id` - Remove track from playlist
+
+### Playlist Follows
+* **POST** `/api/playlist-follows/:playlist_id` - follow playlist
+* **DELETE** `/api/artist-follows/:playlist_id` -  unfollow playlist
 
 ### Artists
 * **GET** `/api/artists` - return all relevant artists
@@ -42,5 +50,5 @@
 * **DELETE** `/api/playlists` - remove station from database
 
 ### Station Follows
-* **POST** `/api/station-follows/:station_id` - save station
-* **DELETE** `/api/station-follows/:station_id` -  unsave station
+* **POST** `/api/station-follows/:station_id` - follow station
+* **DELETE** `/api/station-follows/:station_id` -  unfollow station
