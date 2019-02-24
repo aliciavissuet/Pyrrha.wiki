@@ -11,7 +11,6 @@
 * index on `session_token`
 * `has_many` `created_stations`
 * `has_many` `followers` through `user_follows`
-* `has_many` `users_following` through `user_follows`
 * `has_many` `followed_stations` through `station_follows`
 * `has_many` `followed_playlists` through `playlist_follows`
 * `has_many` `followed_artists` through `artist_follows`
@@ -88,17 +87,6 @@
 | `id`            | integer       | not null, primary key |
 | `type`          | string        | not null              |
 * `id_type` model should validate `type` column for `inclusion in: ['artist', 'album', 'track', 'genre']`
-
-## `user_follows`
-| **column name** | **data type** | **details**                    |
-|-----------------|---------------|--------------------------------|
-| `id`            | integer       | not null, primary key          |
-| `user_id`       | integer       | not null, indexed, foreign key |
-| `follower_id`   | integer       | not null, indexed, foreign key |
-* `user_id` references users
-* `follower_id` references `users`
-* index on `[:user_id, :follower_id], unique: true`
-* `belongs_to` `user`
 
 ## `playlist_tracks`
 | **column name** | **data type** | **details**                    |
