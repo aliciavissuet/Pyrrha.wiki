@@ -7,7 +7,7 @@ Pyrrha, a Pandora clone, is a music application that allows users to organize, e
 ## 3. Playlists (2 days)
 - Users can create playlists
 - Users can add and remove songs to playlists
-## 4. Followed artists and albums
+## 4. Followed artists and albums (1 day)
 - Users can save preferred artists and albums
 - Users can view songs of saved artists and albums using the show page
 ## 5. Search bar (2 days)
