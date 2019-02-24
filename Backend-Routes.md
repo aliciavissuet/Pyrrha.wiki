@@ -8,6 +8,8 @@
 ### User 
 * **GET** `/api/users/:id` - return all info related to user including playlist, artist, and station follows
 * **POST** `/api/users` - sign up and login new user
+
+//do I need these?
 * **GET** `/api/users/:id/playlists` - returns index of all playlists a user is following/created
 * **GET** `/api/users/:id/albums` - returns index of all albums a user is following
 * **GET** `/api/users/:id/artists` - returns index of all artists a user is following
