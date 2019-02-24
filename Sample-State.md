@@ -118,45 +118,33 @@
         },
         genres: {
             1: {
-                id: 1
+                id: 1,
                 name: 'Alternative Rock'
             },
             2: {
-                id: 8
+                id: 2,
                 name: 'Folk Music'
             }
         },
         mediaTypes: {
             1: {
-                id: 1
+                id: 1,
                 type: 'artist'
             },
             2: {
-                id: 2
+                id: 2,
                 name: 'album'
-            }
-        },
-        userFollows: {
-            1: {
-                id: 1
-                userId: 3,
-                followerId: 98
-            },
-            2: {
-                id: 2
-                userId: 3,
-                followerId: 52
             }
         },
         playlistTracks: {
             byId: {
                     1: {
-                        id: 1
+                        id: 1,
                         playlistId: 543,
                         trackId: 11
                     },
                     2: {
-                        id: 2
+                        id: 2,
                         playlistId: 455,
                         trackId: 25
                     }
