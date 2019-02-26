@@ -2,10 +2,10 @@
 | **column name**   | **data type** | **details**               |
 |-------------------|---------------|---------------------------|
 | `id`              | integer       | not null, primary key     |
-| `username`        | string        | not null, indexed         |
+| `username`        | string        | not null, indexed, unique |
 | `email`           | string        | not null, indexed, unique |
 | `password_digest` | string        | not null                  |
-| `session_token`   | string        | not null, indexed         |
+| `session_token`   | string        | not null, indexed, unique |
 * index on `email, unique: true`
 * index on `username`
 * index on `session_token`
@@ -21,9 +21,11 @@
 | `id`            | integer       | not null, primary key          |
 | `title`         | string        | not null, indexed              |
 | `album_id`      | integer       | not null, indexed, foreign key |
+| `artist_id`     | integer       | not null, indexed, foreign key |
 | `popularity`    | integer       | not null                       |
 * index on `album_id`
 * `belongs_to` `album`
+* `belongs_to` `artist`
 
 ## `artists`
 | **column name** | **data type** | **details**           |
@@ -71,7 +73,7 @@
 |-----------------|---------------|-----------------------|
 | `id`            | integer       | not null, primary key |
 | `type`          | string        | not null              |
-* `id_type` model should validate `type` column for `inclusion in: ['artist', 'album', 'track']`
+* `media_type` model should validate `type` column for `inclusion in: ['artist', 'album', 'track']`
 
 ## `playlist_tracks`
 | **column name** | **data type** | **details**                    |
