@@ -6,15 +6,11 @@
                 id: 1,
                 username: "Odin",
                 email: odin@valhalla.io
-                createdStationIds: [],
-                followedStation_ids: [],
             },
             12: {
                 id: 12,
                 username: "Freya",
                 email: freya@ragnar.com,
-                createdStationIds: [],
-                followedStationIds: [],
             },
         },
         tracks: {
