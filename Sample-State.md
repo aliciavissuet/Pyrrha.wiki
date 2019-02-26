@@ -1,16 +1,16 @@
-```js
+```
 {
     entities: {
         users: {
             1: {
                 id: 1,
-                username: "Odin",
-                email: odin@valhalla.io
+                username: 'Odin',
+                email: 'odin@valhalla.io'
             },
             12: {
                 id: 12,
-                username: "Freya",
-                email: freya@ragnar.com,
+                username: 'Freya',
+                email: 'freya@ragnar.com',
             },
         },
         tracks: {
@@ -91,7 +91,6 @@
             328: {
                 id: 328,
                 title: 'Coffee Shop Radio',
-                genreId: 12,
                 trackIds: [],
                 followerIds: [],
                 inputs: [
@@ -209,23 +208,24 @@
                 typeId: 9
             }
         }
-        ui: {
-            loading: true/false
-        },
-        session: {
-            currentUser: 9
-        }
-        errors: {
-            session: ["Incorrect username/password combination"],
-            playlistForm: ["Title cannot be blank"],
-            users: [],
-            tracks: [],
-            artists: [],
-            albums: [],
-            playlists: [],
-            playlistTracks: [],
-            playlistFollows: [],
-        }
+      },
+    ui: {
+        loading: true/false
+    },
+    session: {
+        currentUser: 9
     }
+    errors: {
+        session: ['Incorrect username/password combination'],
+        playlistForm: ['Title cannot be blank'],
+        users: [],
+        tracks: [],
+        artists: [],
+        albums: [],
+        playlists: [],
+        playlistTracks: [],
+        playlistFollows: [],
+    }
+    
 }
 ```
