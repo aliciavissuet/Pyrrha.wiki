@@ -6,19 +6,15 @@
                 id: 1,
                 username: "Odin",
                 email: odin@valhalla.io
-                follower_ids: [],
                 createdStationIds: [],
                 followedStation_ids: [],
-                playedTrackIds: []
             },
             12: {
                 id: 12,
                 username: "Freya",
                 email: freya@ragnar.com,
-                followerIds: [],
                 createdStationIds: [],
                 followedStationIds: [],
-                playedTrackIds: []
             },
         },
         tracks: {
@@ -28,15 +24,13 @@
                 artistId: 27,
                 albumId: 91,
                 popularity: 21,
-                genreId: 5
             },
             25: {
                 id: 25,
                 title: 'You Make My Dreams',
                 artistId: 87,
                 albumId: 123,
-                ranking: 2,
-                genreId: 7
+                popularity: 2,
             }
         },
         artists: {
@@ -114,16 +108,6 @@
                         mediaId: 90
                     },
                 ]
-            }
-        },
-        genres: {
-            1: {
-                id: 1,
-                name: 'Alternative Rock'
-            },
-            2: {
-                id: 2,
-                name: 'Folk Music'
             }
         },
         mediaTypes: {
@@ -215,22 +199,6 @@
                 followerId: 75
             }
         },
-        userTrackHistory: {
-            1: {
-                id: 1
-                userId: 3,
-                trackId: 78,
-                playCount: 7,
-                rating: 0
-            },
-            2: {
-                id: 2
-                userId: 8,
-                trackId: 26,
-                playCount: 2,
-                rating: -1
-            }
-        },
         stationCreatedFrom: {
             {
                 id: 1
@@ -259,11 +227,8 @@
             artists: [],
             albums: [],
             playlists: [],
-            genres: [],
-            userFollows: [],
             playlistTracks: [],
             playlistFollows: [],
-            userTrackHistory: []
         }
     }
 }
