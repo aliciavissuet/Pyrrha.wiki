@@ -26,6 +26,7 @@
 * index on `album_id`
 * `belongs_to` `album`
 * `belongs_to` `artist`
+* `has_many` `stations_created_from` as `mediable`
 
 ## `artists`
 | **column name** | **data type** | **details**           |
@@ -33,6 +34,7 @@
 | `id`            | integer       | not null, primary key |
 | `name`          | string        | not null, indexed     |
 * index on `name`
+* `has_many` `stations_created_from` as `mediable`
 
 ## `albums`
 | **column name** | **data type** | **details**           |
@@ -42,6 +44,7 @@
 | `popularity`    | integer       | not null              |
 | `year`          | integer       |                       |
 * index on `title`
+* `has_many` `stations_created_from` as `mediable`
 
 ## `playlists`
 | **column name** | **data type** | **details**                    |
@@ -67,13 +70,8 @@
 * `has_many` `tracks` through `station_tracks`
 * `has_many` followers through `station_follows`
 * `has_many` `inputs` through `station_created_from`
-
-## `media_types`
-| **column name** | **data type** | **details**           |
-|-----------------|---------------|-----------------------|
-| `id`            | integer       | not null, primary key |
-| `type`          | string        | not null              |
-* `media_type` model should validate `type` column for `inclusion in: ['artist', 'album', 'track']`
+* `has_many` `station_created_from` as `mediable`
+* `has_many` `medias` through `mediable`
 
 ## `playlist_tracks`
 | **column name** | **data type** | **details**                    |
@@ -142,8 +140,6 @@
 |-----------------|---------------|-----------------------|
 | `station_id`    | integer       | not null, foreign key |
 | `media_id`      | integer       | not null, foreign key |
-| `type_id`       | integer       | not null, foreign key |
+| `media_type`    | integer       | not null, foreign key |
 * index on `[:station_id, :media_id, type_id], unique: true`
 * `belongs_to` `station`
-* `belongs_to` `media_type`
-* `belongs_to` `media_instance`
