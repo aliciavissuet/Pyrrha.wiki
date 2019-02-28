@@ -140,6 +140,7 @@
 |-----------------|---------------|-----------------------|
 | `station_id`    | integer       | not null, foreign key |
 | `media_id`      | integer       | not null, foreign key |
-| `media_type`    | integer       | not null, foreign key |
-* index on `[:station_id, :media_id, type_id], unique: true`
+| `media_type`    | string       | not null, foreign key |
+* index on `[:station_id, :media_id, :media_type], unique: true`
 * `belongs_to` `station`
+* `belongs_to` media as `mediable`
