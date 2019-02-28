@@ -1,5 +1,5 @@
 ## Welcome to the Pyrrha wiki!
-### [Pyrrha live version](live-version-url-here)
+### [Pyrrha live version](https://pyrrhaa.herokuapp.com/)
 
 
 * [Schema](https://github.com/aliciavissuet/Pyrrha/wiki/Database-Schema)
